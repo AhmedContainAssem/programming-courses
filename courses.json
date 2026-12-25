@@ -1,0 +1,15 @@
+[
+  {
+    "id": "ict-prep-3-lesson-01",
+    "track": "ICT Prep 3",
+    "trackAr": "تكنولوجيا المعلومات — الصف الثالث الإعدادي",
+    "lessonNumber": 1,
+    "title": "Computational Thinking & Algorithms",
+    "titleAr": "الحصة الأولى التفاعلية: التفكير الحسابي والخوارزميات",
+    "description": "Interactive Arabic/English lesson covering computational thinking and algorithms.",
+    "descriptionAr": "درس تفاعلي باللغتين العربية والإنجليزية يشرح التفكير الحسابي والخوارزميات.",
+    "instructor": "Mr. Ahmed Assem",
+    "path": "ict-prep-3/lesson-01.html",
+    "tags": ["ICT", "Algorithms", "Computational Thinking", "Interactive"]
+  }
+]

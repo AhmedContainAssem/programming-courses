@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programming &amp; ICT Interactive Courses | Mr. Ahmed Assem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0A1931;
+      --navy-soft: #12294D;
+      --cyan: #00A8CC;
+      --gold: #F59E0B;
+      --bg: #F4F7FB;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Inter', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+      color: #fff;
+      padding: 3rem 1.5rem 2.5rem;
+      border-bottom: 4px solid var(--cyan);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(0, 168, 204, 0.2);
+      border: 1px solid rgba(0, 168, 204, 0.45);
+      color: #7DD3FC;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #CBD5E1;
+      font-size: 1.05rem;
+      max-width: 680px;
+      line-height: 1.6;
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      max-width: 420px;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 168, 204, 0.16);
+    }
+
+    .count {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      box-shadow: 0 6px 20px rgba(10, 25, 49, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+      box-shadow: 0 12px 28px rgba(10, 25, 49, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .track-pill {
+      background: #E0F2FE;
+      color: #0369A1;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .lesson-num {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--navy);
+    }
+
+    .en-title {
+      direction: ltr;
+      text-align: right;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: -0.45rem;
+    }
+
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+    }
+
+    .tag {
+      background: #F1F5F9;
+      color: #334155;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 8px;
+      direction: ltr;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      transition: background 0.18s ease;
+    }
+
+    .open-btn:hover {
+      background: var(--cyan);
+    }
+
+    .empty {
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">Mr. Ahmed Assem • Interactive Hub</div>
+      <h1>دروس البرمجة وتكنولوجيا المعلومات التفاعلية</h1>
+      <p class="subtitle">
+        مكتبة الدروس التفاعلية لمادة البرمجة و ICT — افتح أي حصة مباشرة من المتصفح.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="ابحث باسم الدرس أو المسار..."
+        aria-label="ابحث في الدروس"
+      />
+      <div id="courseCount" class="count"></div>
+    </div>
+
+    <section id="coursesGrid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    Programming &amp; ICT Interactive Courses • Mr. Ahmed Assem
+  </footer>
+
+  <script>
+    const grid = document.getElementById('coursesGrid');
+    const searchInput = document.getElementById('searchInput');
+    const courseCount = document.getElementById('courseCount');
+
+    let allCourses = [];
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function renderCourses(courses) {
+      courseCount.textContent = courses.length === 1
+        ? 'درس واحد متاح'
+        : `${courses.length} دروس متاحة`;
+
+      if (!courses.length) {
+        grid.innerHTML = '<div class="empty">لا توجد دروس مطابقة لبحثك.</div>';
+        return;
+      }
+
+      grid.innerHTML = courses.map((course) => `
+        <article class="card">
+          <div class="card-top">
+            <span class="track-pill">${escapeHtml(course.trackAr || course.track)}</span>
+            <span class="lesson-num">حصة ${escapeHtml(course.lessonNumber)}</span>
+          </div>
+          <h2>${escapeHtml(course.titleAr || course.title)}</h2>
+          <div class="en-title">${escapeHtml(course.title)}</div>
+          <p class="desc">${escapeHtml(course.descriptionAr || course.description)}</p>
+          <div class="tags">
+            ${(course.tags || []).map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}
+          </div>
+          <a class="open-btn" href="${escapeHtml(course.path)}">افتح الدرس التفاعلي ←</a>
+        </article>
+      `).join('');
+    }
+
+    function filterCourses() {
+      const query = searchInput.value.trim().toLowerCase();
+      if (!query) {
+        renderCourses(allCourses);
+        return;
+      }
+      const filtered = allCourses.filter((c) => {
+        const haystack = [
+          c.track, c.trackAr, c.title, c.titleAr,
+          c.description, c.descriptionAr, ...(c.tags || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(query);
+      });
+      renderCourses(filtered);
+    }
+
+    async function loadCourses() {
+      try {
+        const res = await fetch('courses.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        allCourses = await res.json();
+        renderCourses(allCourses);
+      } catch (err) {
+        grid.innerHTML = `<div class="empty">تعذر تحميل قائمة الدروس (${escapeHtml(err.message)}).</div>`;
+      }
+    }
+
+    searchInput.addEventListener('input', filterCourses);
+    loadCourses();
+  </script>
+</body>
+</html>
